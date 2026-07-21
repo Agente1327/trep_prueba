@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Comprometido</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            flex-direction: column;
+        }
+        .hacker-box {
+            border: 2px solid #00ff00;
+            padding: 40px;
+            background: rgba(0, 255, 0, 0.05);
+            box-shadow: 0 0 20px #00ff00;
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 40px;
+            text-shadow: 0 0 10px #00ff00;
+            animation: blink 1s infinite;
+        }
+        .subtitle {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .loading-bar {
+            width: 100%;
+            height: 5px;
+            background: #333;
+            margin: 20px 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .loading-fill {
+            height: 100%;
+            background: #00ff00;
+            width: 0%;
+            animation: load 3s forwards;
+        }
+        @keyframes load {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .final-message {
+            display: none;
+            margin-top: 30px;
+            background: #222;
+            border: 1px solid red;
+            padding: 20px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .final-message h2 {
+            color: #ff4444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hacker-box" id="hackScreen">
+        <h1>⚠️ ACCESO DENEGADO ⚠️</h1>
+        <div class="subtitle">Protocolo de intrusión detectado... Recopilando credenciales...</div>
+        
+        <div class="loading-bar">
+            <div class="loading-fill"></div>
+        </div>
+
+        <div id="hackerLines">
+            <p>> Conectando a servidor remoto...</p>
+            <p>> Bypass de firewall exitoso.</p>
+            <p>> Descargando base de datos...</p>
+        </div>
+    </div>
+
+    <!-- El mensaje final que aparecerá después de la animación -->
+    <div class="final-message" id="finalMsg">
+        <h2>🔴 ¡TE HEMOS HACKEADO! 🔴</h2>
+        <p>Has caído en una simulación de Phishing.</p>
+        <p>Si esto hubiera sido real, tus credenciales bancarias estarían ahora en manos de ciberdelincuentes.</p>
+        <hr>
+        <h3>📢 ESTO ES UNA PRUEBA DE INGENIERÍA SOCIAL 📢</h3>
+        <p>Nunca ingreses tus datos en enlaces que te lleguen por correo sin verificar la URL.</p>
+        <p><i>Prueba realizada por el equipo de Ciberseguridad para fines educativos.</i></p>
+        <br>
+        <a href="correo.html" style="color:#00ff00;">Volver al inicio de la prueba</a>
+    </div>
+
+    <script>
+        // Este script hace que la animación se vea y luego muestre el mensaje final
+        setTimeout(function() {
+            document.getElementById('hackScreen').style.display = 'none';
+            document.getElementById('finalMsg').style.display = 'block';
+        }, 5000); // 5000 milisegundos = 5 segundos de animación "hacker"
+    </script>
+
+</body>
+</html>

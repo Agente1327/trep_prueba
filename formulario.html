@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santander - Registro de Beneficios</title>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            background: white;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .form-container img {
+            max-width: 160px;
+            margin-bottom: 15px;
+        }
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            color: #ec0000;
+            border-bottom: 3px solid #ec0000;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            font-size: 13px;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        .form-group input:focus {
+            border-color: #ec0000;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(236, 0, 0, 0.1);
+        }
+        .primary-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ec0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .primary-btn:hover {
+            background-color: #c40000;
+        }
+        .footer-links {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <!-- Cargamos el logo de tu carpeta -->
+        <img src="santander.png" alt="Santander">
+        <h2 style="font-size: 18px; color: #333; margin-bottom: 5px;">Activa tu beneficio exclusivo</h2>
+        <p style="font-size: 13px; color: #777; margin-top: 0;">Completa los datos para verificar tu elegibilidad</p>
+        
+        <!-- Botones de pestaña para simular registro/login -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" id="tabRegister" onclick="switchTab('register')">Crear Cuenta</button>
+            <button class="tab-btn" id="tabLogin" onclick="switchTab('login')">Iniciar Sesión</button>
+        </div>
+
+        <!-- FORMULARIO DE REGISTRO (Aparece primero) -->
+        <form id="registerForm" action="hackeado.html" method="GET">
+            <div class="form-group">
+                <label>Nombre(s)</label>
+                <input type="text" name="nombre" placeholder="Ej: María Camila" required>
+            </div>
+            <div class="form-group">
+                <label>Apellidos</label>
+                <input type="text" name="apellido" placeholder="Ej: Pérez López" required>
+            </div>
+            <div class="form-group">
+                <label>Correo Electrónico</label>
+                <input type="email" name="email" placeholder="ejemplo@correo.com" required>
+            </div>
+            <div class="form-group">
+                <label>Nueva Contraseña</label>
+                <input type="password" name="pass" placeholder="Crea una contraseña segura" required>
+            </div>
+            <button type="submit" class="primary-btn">Registrar y Activar Beneficio</button>
+        </form>
+
+        <!-- FORMULARIO DE INICIO DE SESIÓN (Oculto por defecto) -->
+        <form id="loginForm" class="hidden" action="hackeado.html" method="GET">
+            <div class="form-group">
+                <label>Correo o Usuario</label>
+                <input type="text" name="user_login" placeholder="Ingresa tu usuario" required>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" name="pass_login" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="primary-btn">Iniciar Sesión</button>
+        </form>
+
+        <div class="footer-links">
+            <a href="#">Condiciones y Seguridad</a>
+        </div>
+    </div>
+
+    <!-- Script para cambiar entre las pestañas -->
+    <script>
+        function switchTab(tab) {
+            const btnReg = document.getElementById('tabRegister');
+            const btnLog = document.getElementById('tabLogin');
+            const formReg = document.getElementById('registerForm');
+            const formLog = document.getElementById('loginForm');
+
+            if(tab === 'register') {
+                btnReg.classList.add('active');
+                btnLog.classList.remove('active');
+                formReg.classList.remove('hidden');
+                formLog.classList.add('hidden');
+            } else {
+                btnLog.classList.add('active');
+                btnReg.classList.remove('active');
+                formLog.classList.remove('hidden');
+                formReg.classList.add('hidden');
+            }
+        }
+    </script>
+
+</body>
+</html>
